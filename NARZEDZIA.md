@@ -1,5 +1,5 @@
 <!-- KOPIA — nie edytuj. Zrodlo: C:\projekty-IOMJB\_STANDARDY\NARZEDZIA.md -->
-> **Kopia z 2026-11-16.** Ten plik zmienia wylacznie PjM w zrodle `_STANDARDY\NARZEDZIA.md` i rozsyla `sync-standardy.py`. Zmiana wpisana tutaj zniknie przy najblizszej synchronizacji.
+> **Kopia z 2026-12-15.** Ten plik zmienia wylacznie PjM w zrodle `_STANDARDY\NARZEDZIA.md` i rozsyla `sync-standardy.py`. Zmiana wpisana tutaj zniknie przy najblizszej synchronizacji.
 
 # NARZĘDZIA — czym co robimy
 
@@ -107,6 +107,21 @@ Dwie przeglądarki, dwa światy. Dzięki temu karty, sesje i logowania się nie 
    5. Edge działający w tle bez okna to normalny stan (`okna` → „Brak okien Edge") — `otworz` uruchamia nowe okno.
 
    Granice: **hasło nigdy w poleceniu** (trafiłoby do zapisu sesji) — `sekrety.py do-schowka --konto ...`, potem `klawisz "^v"`, potem `sekrety.py wyczysc`. **Przed kliknięciem Wyślij / Złóż / Zapłać / Podpisz — STOP i zgoda Miko** (`formularz-zewnetrzny-stop-przed-wyslaniem`). Zrzuty leżą w `%TEMP%\edge-zrzut\` i nie trafiają do repo.
+
+## 1e. Lokalne adresy — rejestr portów
+
+Każda strona, którą stawiasz lokalnie (`127.0.0.1:NNNN`), ma port z rejestru `C:\projekty-IOMJB\_STANDARDY\porty.json`. Port raz przydzielony nie zmienia właściciela, więc link, który Miko zapisze dziś, działa za dwa tygodnie (decyzja Miko 15.12.2026, po tym jak zakładka „Barometr dotacji" pokazała tablicę PjM).
+
+```
+python C:\projekty-IOMJB\PjM\narzedzia\porty.py pokaz        # rejestr i co teraz nasłuchuje
+python C:\projekty-IOMJB\PjM\narzedzia\porty.py sprawdz      # kolizje w kodzie wszystkich repo (kod 1, gdy są)
+python C:\projekty-IOMJB\PjM\narzedzia\porty.py przydziel --projekt KOD --co "..." --plik "KOD\..." [--autostart]
+```
+
+1. **Nowy serwer = najpierw `przydziel`, potem kod.** Bierzesz port z własnego bloku (4EN 8780–8789, MPI 8770–8775, DOT 8768–8769, IOM 8776–8779; projekt bez bloku dostaje dziesiątkę od 8800). Cudzego portu nie bierzesz nawet „na chwilę" — Miko zapisuje adresy, nie nazwy.
+2. **Port zajęty przy starcie = błąd, nie inny port.** Serwer, który po cichu skacze na wolny port, łamie każdy zapisany link. Zatrzymujesz się i sprawdzasz `porty.py pokaz`.
+3. **Strona, do której Miko ma wracać, startuje sama** — skrót w `shell:startup` (wzór: „Tablica IOMJB - serwer", „BTC dashboard - serwer"). Bez autostartu link działa tylko do restartu komputera.
+4. Rejestr zmienia PjM. Agent prosi o port przez tablicę albo sam robi `przydziel` w swoim bloku i melduje to w logu sesji.
 
 ## 2. Co pali się teraz
 
